@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* Custom map marker pulse styles */
+@keyframes mapPulse {
+  0% { transform: scale(0.9); opacity: 0.9; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.9); opacity: 0.9; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.map-marker-pulse {
+  animation: mapPulse 2s infinite ease-in-out;
+  border-radius: 50%;
+}
+
+/* Custom Leaflet Adaptations for Light and Dark Modes */
+.leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 2px !important;
+}
+html.dark-mode .leaflet-popup-content-wrapper {
+  background: #111827 !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #1f2937 !important;
+}
+.leaflet-popup-tip {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0/20 !important;
+}
+html.dark-mode .leaflet-popup-tip {
+  background: #111827 !important;
+  border: 1px solid #1f2937/20 !important;
+}
+.leaflet-container {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  background-color: transparent !important;
+}
+.leaflet-bar {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+.leaflet-bar a {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  transition: all 0.2s;
+}
+.leaflet-bar a:hover {
+  background-color: #f8fafc !important;
+}
+html.dark-mode .leaflet-bar a {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155 !important;
+}
+html.dark-mode .leaflet-bar a:hover {
+  background-color: #334155 !important;
+}
+
+/* Custom fade effects and animation helpers */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================
+   Universal Premium Dark Mode Overrides
+   ========================================== */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode #eco-sentinel-app {
+  background-color: #090d16 !important; /* Premium dark-ocean backdrop */
+  color: #cbd5e1 !important;
+}
+
+html.dark-mode #application-header {
+  border-color: #1e293b !important;
+}
+html.dark-mode #application-header h1 {
+  color: #ffffff !important;
+}
+html.dark-mode #application-header p,
+html.dark-mode #application-header span {
+  color: #94a3b8 !important;
+}
+
+/* Overriding cards, panels and metric tiles inside dark mode */
+html.dark-mode .bg-white,
+html.dark-mode #material-proof-panel,
+html.dark-mode #dashboard-filters,
+html.dark-mode #kpi-dashboard-metrics > div,
+html.dark-mode #alerts-listing-panel,
+html.dark-mode #remediation-details-panel {
+  background-color: #111827 !important; /* Slate 900 background */
+  border-color: #1f2937 !important;     /* Slate 800 borders */
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* General slate borders */
+html.dark-mode .border-slate-200,
+html.dark-mode .border-slate-150,
+html.dark-mode .border-slate-100 {
+  border-color: #1f2937 !important;
+}
+
+/* Text elements inside panels */
+html.dark-mode .text-slate-900,
+html.dark-mode .text-slate-800,
+html.dark-mode .text-slate-700 {
+  color: #f9fafb !important; /* White-ish secondary text */
+}
+html.dark-mode .text-slate-650,
+html.dark-mode .text-slate-600 {
+  color: #e5e7eb !important; /* Very readable ash-gray */
+}
+html.dark-mode .text-slate-500,
+html.dark-mode .text-slate-550 {
+  color: #9ca3af !important; /* Muted slate gray */
+}
+
+/* Bold and heading overrides */
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode .font-bold {
+  color: #ffffff !important;
+}
+
+/* Beautiful modern dark table design */
+html.dark-mode table thead tr {
+  background-color: #1f2937 !important;
+}
+html.dark-mode table thead tr th {
+  color: #f3f4f6 !important;
+  border-bottom: 2px solid #374151 !important;
+}
+html.dark-mode table tbody tr {
+  background-color: #111827 !important;
+  border-bottom: 1px solid #1f2937 !important;
+}
+html.dark-mode table tbody tr:hover,
+html.dark-mode table tbody tr.group:hover {
+  background-color: #1f2937 !important;
+}
+
+/* Row highlighting on selected state */
+html.dark-mode table tbody tr.bg-blue-50\/35 {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Miscellaneous small highlights and statuses */
+html.dark-mode .bg-slate-50,
+html.dark-mode .bg-slate-50\/80 {
+  background-color: #1f2937 !important;
+}
+html.dark-mode .bg-slate-100 {
+  background-color: #374151 !important;
+  color: #f3f4f6 !important;
+  border-color: #4b5563 !important;
+}
+
+/* Text selections & query inputs */
+html.dark-mode input,
+html.dark-mode textarea,
+html.dark-mode select {
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  border-color: #374151 !important;
+}
+html.dark-mode input:focus,
+html.dark-mode textarea:focus,
+html.dark-mode select:focus {
+  border-color: #3b82f6 !important;
+  background-color: #111827 !important;
+}
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+/* Button stylings */
+html.dark-mode button.bg-white,
+html.dark-mode button.bg-slate-50 {
+  background-color: #111827 !important;
+  border-color: #374151 !important;
+  color: #f3f4f6 !important;
+}
+html.dark-mode button.bg-white:hover,
+html.dark-mode button.bg-slate-50:hover {
+  background-color: #1f2937 !important;
+  color: #ffffff !important;
+}

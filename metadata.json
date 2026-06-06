@@ -1,0 +1,6 @@
+{
+  "name": "Pollution Monitor",
+  "description": "A powerful full-stack tool using auto-calibrated computer vision to inspect short video clips frame-by-frame, identifying sources of pollution and classifying them under customized compliance guardrails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
